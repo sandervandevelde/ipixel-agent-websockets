@@ -1,0 +1,2 @@
+pypixelcolor[server]>=0.5.0
+websockets>=15
