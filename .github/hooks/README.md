@@ -29,6 +29,23 @@ installs the pypixelcolor server):
 python -m pip install -r .github\hooks\requirements.txt
 ```
 
+## Configure your display
+
+In [ipixel_daemon.py](ipixel_daemon.py), replace
+`ADDRESS = "63:76:4F:28:4D:98"` with the Bluetooth address of your own iPixel
+LED display.
+
+When running multiple projects side by side on the same machine, give each
+project its own fixed, unused WebSocket server `PORT` (default `4444`) and
+daemon `DAEMON_PORT` (default `45679`) in that project's `ipixel_daemon.py`.
+Both ports must differ between projects; otherwise a project may connect to
+another project's daemon or WebSocket server. The WebSocket client URL and
+server startup use `PORT` automatically, and the hook imports `DAEMON_PORT`.
+Use the corresponding daemon port in the status command below.
+
+Stop any existing daemon and WebSocket server processes for the project after
+changing these settings. The next hook starts them with the new configuration.
+
 Restart the Copilot session after changing `ipixel.json`.
 
 Run the tests from the workspace root with:
